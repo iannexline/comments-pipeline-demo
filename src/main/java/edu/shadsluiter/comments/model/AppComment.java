@@ -1,25 +1,37 @@
 package edu.shadsluiter.comments.model;
 
 import java.time.LocalDateTime;
- 
 
 public class AppComment {
+
     private int id;
     private String author;
-    private String content; 
+    private String content;
+    private LocalDateTime createdAt;
 
-    public AppComment(int id, String author, String content ) {
+    public AppComment() {
+    }
+
+    public AppComment(int id, String author, String content) {
         this.id = id;
         this.author = author;
-        this.content = content; 
+        this.content = content;
     }
 
     public int getId() {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getAuthor() {
         return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
     }
 
     public String getContent() {
@@ -30,24 +42,11 @@ public class AppComment {
         this.content = content;
     }
 
-    public void setAuthor(String author) {
-        this.author = author;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
- 
-    
-
-    @Override
-
-    public String toString() {
-        return "Comment{" +
-                "id=" + id +
-                ", author='" + author + '\'' +
-                ", content='" + content + '\'' + 
-                '}';
-    }
-    
 }

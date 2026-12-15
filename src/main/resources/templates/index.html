@@ -62,6 +62,7 @@
         <th scope="col">ID</th>
         <th scope="col">Author</th>
         <th scope="col">Comment</th>
+        <th scope="col">Submitted At</th>
       </tr>
     </thead>
     <tbody>
@@ -69,6 +70,7 @@
         <td th:text="${comment.id}">1</td>
         <td th:text="${comment.author}">Author</td>
         <td th:text="${comment.content}">Sample comment content</td>
+        <td th:text="${#temporals.format(comment.createdAt, 'yyyy-MM-dd HH:mm:ss')}">time</td>
       </tr>
     </tbody>
   </table>
