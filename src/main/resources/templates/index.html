@@ -49,11 +49,35 @@
             font-size: 16px;
             cursor: pointer;
         }
+        .filter-box {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        .summary {
+            font-weight: bold;
+            color: #1f4e79;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
 <div class="container">
   <h1>Welcome to the comments application!</h1>
+
+  <!-- filter by author -->
+  <div class="filter-box">
+    <form method="get" action="/">
+      <label for="filterAuthor">Filter by author:</label>
+      <input type="text" id="filterAuthor" name="author" th:value="${filterAuthor}">
+      <button type="submit">Filter</button>
+      <a href="/">Clear filter</a>
+    </form>
+  </div>
+
+  <!-- summary -->
+  <p class="summary" th:text="'Showing ' + ${shownCount} + ' of ' + ${totalCount} + ' comments'">Showing 3 of 3 comments</p>
 
   <!-- table of comments -->
   <table class="table">
